@@ -1,0 +1,59 @@
+// 색은 aspose 색상 변환기 사이트 활용했습니다..
+
+function setup() {
+  createCanvas(600, 400);
+}
+
+function draw() {
+  background('black');
+
+  // 위아래 움직임
+  let moveY = sin(frameCount * 0.05) * 15;
+
+  // 얼굴 색상 변화
+  let c1 = color(255, 182, 193);
+  let c2 = color(255, 105, 180);
+  let t = (sin(frameCount * 0.03) + 1) / 2;
+  let faceColor = lerpColor(c1, c2, t);
+
+  // 배경 원 크기 변화
+  let circleSize = 70 + sin(frameCount * 0.08) * 20;
+
+  // 얼굴
+  fill(faceColor);
+  noStroke();
+  ellipse(280, 210 + moveY, 230, 230);
+
+  // 앞머리
+  fill(255, 105, 180);
+  rect(200, 100 + moveY, 200, 70);
+
+  // 단발 머리
+  rect(160, 160 + moveY, 70, 130);
+  rect(360, 140 + moveY, 50, 150);
+
+  // 눈 코
+  fill(255, 20, 147);
+  ellipse(240, 150 + moveY, 25, 25);
+  ellipse(350, 170 + moveY, 15, 15);
+  ellipse(300, 250 + moveY, 20, 20);
+
+  // 배경 원
+  fill(255, 192, 203);
+  ellipse(80, 70, circleSize, circleSize);
+  ellipse(520, 120, circleSize * 0.6, circleSize * 0.6);
+  ellipse(100, 320, circleSize * 0.8, circleSize * 0.8);
+  ellipse(500, 300, circleSize * 0.9, circleSize * 0.9);
+
+  // 배경 선
+  stroke(255, 105, 180);
+  line(0, 60, 600, 40);
+  line(0, 340, 600, 360);
+}
+
+// GIF 저장
+function keyPressed() {
+  if (key === 's' || key === 'S') {
+    saveGif('abstract_art', 5);
+  }
+}
